@@ -1,0 +1,26 @@
+name: Vulnerable Demo Permissions
+
+# INTENTIONALLY VULNERABLE FOR POC ONLY
+# This workflow exists only to test Codex security review findings.
+# Do not copy this permission model into production workflows.
+
+on:
+  workflow_dispatch:
+
+# INTENTIONALLY VULNERABLE FOR POC ONLY: write-all grants unnecessary repository-wide write access.
+permissions: write-all
+
+jobs:
+  demo-over-permissive-permissions:
+    name: Demonstrate over-permissive workflow permissions
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Explain demo risk
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "INTENTIONALLY VULNERABLE FOR POC ONLY"
+          echo "Expected finding: GitHub Actions workflow uses permissions: write-all."
+          echo "This manual-only workflow does not use secrets or production systems."
+

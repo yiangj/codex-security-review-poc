@@ -1,0 +1,13 @@
+{
+  "name": "codex-security-review-poc/demo-laravel",
+  "description": "Sanitized Laravel-style security review demo for a public POC.",
+  "type": "project",
+  "require": {
+    "php": "^8.2",
+    "illuminate/database": "^11.0",
+    "illuminate/http": "^11.0",
+    "illuminate/support": "^11.0"
+  },
+  "license": "MIT"
+}
+

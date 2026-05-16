@@ -1,0 +1,45 @@
+name: Markdown Check
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  markdown-check:
+    name: Markdown files are present and tidy
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+
+      - name: Validate Markdown files
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          mapfile -t files < <(find . -type f -name "*.md" -not -path "./.git/*" | sort)
+
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "No Markdown files found."
+            exit 1
+          fi
+
+          for file in "${files[@]}"; do
+            if [ ! -s "$file" ]; then
+              echo "Markdown file is empty: $file"
+              exit 1
+            fi
+
+            if grep -n $'\t' "$file"; then
+              echo "Markdown file contains tab characters: $file"
+              exit 1
+            fi
+          done
+
+          echo "Validated ${#files[@]} Markdown files."

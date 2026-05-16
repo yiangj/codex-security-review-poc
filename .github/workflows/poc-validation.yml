@@ -1,0 +1,78 @@
+name: POC Validation
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  required-files:
+    name: Required files exist
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+
+      - name: Check required files
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          required_files=(
+            "README.md"
+            "AGENTS.md"
+            "CHANGELOG.md"
+            "SECURITY.md"
+            "CONTRIBUTING.md"
+            "CODE_OF_CONDUCT.md"
+            "LICENSE"
+            "docs/POC_OVERVIEW.md"
+            "docs/ARCHITECTURE.md"
+            "docs/SETUP_GUIDE.md"
+            "docs/SECURITY_REVIEW_PROCESS.md"
+            "docs/FREE_TIER_LIMITATIONS.md"
+            "docs/TEST_PLAN.md"
+            "docs/SUCCESS_CRITERIA.md"
+            "docs/CHANGELOG_PROCESS.md"
+            "docs/DOCUMENTATION_PROCESS.md"
+            "docs/AUDIT_EVIDENCE_TEMPLATE.md"
+            ".codex/instructions/security-review-agent.md"
+            ".codex/instructions/documentation-agent.md"
+            ".codex/instructions/changelog-agent.md"
+            ".codex/instructions/free-tier-rules.md"
+            ".codex/skills/security-pr-review.md"
+            ".codex/skills/laravel-security-review.md"
+            ".codex/skills/payload-nextjs-security-review.md"
+            ".codex/skills/github-actions-security-review.md"
+            ".codex/skills/aws-terraform-security-review.md"
+            ".codex/skills/documentation-review.md"
+            ".codex/skills/changelog-review.md"
+            ".github/workflows/codeql.yml"
+            ".github/workflows/markdown-check.yml"
+            ".github/workflows/poc-validation.yml"
+            ".github/dependabot.yml"
+            ".github/pull_request_template.md"
+            "demo-laravel/UserController.php"
+            "demo-laravel/SecureUserController.php"
+            "demo-laravel/composer.json"
+            "demo-nextjs/package.json"
+            "demo-nextjs/vulnerable-api-route.js"
+            "demo-nextjs/secure-api-route.js"
+            "infra/vulnerable-s3.tf"
+            "infra/secure-s3.tf"
+          )
+
+          for file in "${required_files[@]}"; do
+            if [ ! -f "$file" ]; then
+              echo "Missing required file: $file"
+              exit 1
+            fi
+          done
+
+          grep -R "INTENTIONALLY VULNERABLE FOR POC ONLY" demo-laravel demo-nextjs infra >/dev/null
+          echo "Required POC files exist and intentional vulnerability markers are present."
